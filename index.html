@@ -1,173 +1,200 @@
-<!DOCTYPE HTML>
-<!--
-	Massively by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Lim Kang Ping Portfolio</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
+<!doctype html>
+<!-- Massively by HTML5 UP | html5up.net | @ajlkn | CCA 3.0 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lim Kang Ping's engineering portfolio, featuring applied AI, machine learning, computer vision and scientific computing projects.">
+  <title>Lim Kang Ping | Software Engineering Portfolio</title>
+  <link rel="icon" type="image/png" href="assets/portfolio-icon.png">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/portfolio.css">
+  <noscript><link rel="stylesheet" href="assets/css/noscript.css"></noscript>
+</head>
+<body class="is-preload">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="wrapper" class="fade-in">
+    <section id="intro" aria-labelledby="intro-title">
+      <h1 id="intro-title">Lim Kang Ping<br>Portfolio</h1>
+      <p>Aspiring Software Engineer | AI &amp; Computer Vision</p>
+      <ul class="actions">
+        <li><a href="#header" class="button icon solid solo fa-arrow-down scrolly">Continue</a></li>
+      </ul>
+    </section>
 
-		<!-- Wrapper -->
-			<div id="wrapper" class="fade-in">					<div id="intro">
-						<h1>Lim Kang Ping<br />
-						Portfolio</h1>
-						<p> Tech enthusiast that is passionate in creating C++ and Python projects <a href="https://html5up.net/license"></p>
-						<ul class="actions">
-							<li><a href="#header" class="button icon solid solo fa-arrow-down scrolly">Continue</a></li>
-						</ul>
-					</div>
+    <header id="header"></header>
+    <nav id="nav" aria-label="Main navigation">
+      <ul class="links">
+        <li class="active"><a href="#featured">Projects</a></li>
+        <li><a href="#additional">Additional Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <ul class="icons">
+        <li><a href="https://github.com/kang889" class="icon brands fa-github" aria-label="GitHub profile"><span class="label">GitHub</span></a></li>
+      </ul>
+    </nav>
 
-				<!-- Header -->
-					<header id="header">
-						
-					</header>
+    <main id="main" tabindex="-1">
+      <header id="featured" class="major section-title">
+        <h2>Featured Projects</h2>
+      </header>
+      <article class="project-feature" aria-labelledby="pinn-title">
+        <div class="row gtr-150 project-row">
+          <div class="col-6 col-12-small">
+            <h3 id="pinn-title">Physics-Informed Neural Network for Facial Deformation</h3>
+            <p>I used MuJoCo simulations to train a force-conditioned model of cheek deformation. In a five-material pilot, a boundary mask eliminated predicted motion at pinned vertices, and linear interpolation gave the lowest mean test error.</p>
+            <p class="project-meta"><em>Undergraduate Research · Machine Learning · Scientific Computing</em><br>
+              Python, PyTorch, MuJoCo, NumPy, Physics-Informed Machine Learning, Numerical Simulation</p>
+            <ul class="actions project-actions">
+              <li><a class="button" href="projects/physics-informed-deformation.html" aria-label="Read the facial deformation research case study">Read case study</a></li>
+            </ul>
+          </div>
+          <figure class="col-6 col-12-small">
+            <div class="image fit"><img src="assets/projects/physics-informed-deformation/mesh-schematic.webp" width="960" height="600" alt="Schematic of a simulated cheek mesh with pinned boundary vertices and an applied force."></div>
+          </figure>
+        </div>
+      </article>
 
-				<!-- Nav -->
-					<nav id="nav">
-						<ul class="links">
-							<li class="active"><a href="index.html">Projects</a></li>
-							
-						</ul>
-						<ul class="icons">
-							<li><a href="https://github.com/kang889/lim-kang-ping-portfolio/tree/main/Projects" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
-						</ul>
-					</nav>
+      <article class="project-feature" aria-labelledby="lantern-title">
+        <div class="row gtr-150 project-row">
+          <div class="col-6 col-12-small">
+            <h3 id="lantern-title">LANTERN — Multilingual AI Patient Interviewer</h3>
+            <p>Our hackathon prototype proposes structured interpretations of spoken answers for patients to confirm or correct. I built inference adapters and helped deploy the service that powers the interview and English handover for paramedic review.</p>
+            <p class="project-meta"><em>Applied AI · Full-Stack Engineering · HackRift 2026</em><br>
+              Next.js, TypeScript, Python, FastAPI, Whisper, Qwen, Azure, Modal, Supabase</p>
+            <ul class="actions project-actions">
+              <li><a class="button" href="projects/lantern.html" aria-label="Read the LANTERN case study">Read case study</a></li>
+              <li><a href="https://hack-rift-26.vercel.app/" aria-label="Open the LANTERN prototype demo">Live demo</a></li>
+              <li><a href="https://github.com/kang889/HackRift_26" aria-label="LANTERN source on GitHub">GitHub</a></li>
+            </ul>
+          </div>
+          <figure class="col-6 col-12-small">
+            <div class="image fit"><img src="assets/projects/lantern/interview-thumbnail.webp" width="960" height="600" loading="lazy" alt="LANTERN demo screens showing a spoken interview question and a fictional answer awaiting confirmation."></div>
+          </figure>
+        </div>
+      </article>
 
-				<!-- Main -->
-					<div id="main">
+      <article class="project-feature" aria-labelledby="vision-title">
+        <div class="row gtr-150 project-row">
+          <div class="col-6 col-12-small">
+            <h3 id="vision-title">Computer Vision Pipeline for Facial Deformation Reconstruction</h3>
+            <p>I built a camera pipeline that aligns facial landmarks to a neutral frame and masks points blocked by a finger. It uses visible cheek motion to train a deformation model and exports estimates as UV heightmaps and prototype meshes.</p>
+            <p class="project-meta"><em>Undergraduate Research · Computer Vision · 3D Geometry</em><br>
+              Python, MediaPipe, OpenCV, NumPy, Computer Vision, 3D Reconstruction, Machine Learning</p>
+            <ul class="actions project-actions">
+              <li><a class="button" href="projects/facial-reconstruction.html" aria-label="Read the facial reconstruction case study">Read case study</a></li>
+              <li><a href="https://github.com/kang889/face-track" aria-label="Facial reconstruction source on GitHub">GitHub</a></li>
+            </ul>
+          </div>
+          <figure class="col-6 col-12-small">
+            <div class="image fit"><img src="assets/projects/facial-reconstruction/landmark-schematic.webp" width="960" height="600" loading="lazy" alt="Schematic showing neutral facial anchors, a masked cheek region, and a UV map grid."></div>
+          </figure>
+        </div>
+      </article>
 
-						<!-- Featured Post -->
-							<article class="post featured">
-								<header class="major">
-									<h2><a href="https://kang889.github.io/Paw-slime/">PAWS & SLIME<br />
-									in C++</a></h2>
-									<p>A 2D action-adventure game in C++ and Raylib, where a dog battles slimes in an open world. It showcases OOP, collision detection, range-based for loops, vector normalization for enemy AI, dynamic level generation, and resource management.</p>
-								</header>
-								 <video src="videos/paw_and_slime.mp4" width="500" controls> </video></a>
-								<ul class="actions special">
-									<li><a href="https://kang889.github.io/Paw-slime/" class="button large">View Project</a></li>
-								</ul>
-							</article>
+      <article class="post featured" id="additional" aria-labelledby="additional-title">
+        <header class="major">
+          <h2 id="additional-title">Additional Projects</h2>
+          <h3><a href="https://kang889.github.io/Paw-slime/">Paws &amp; Slime</a></h3>
+          <p>A C++ and Raylib action-adventure game with collision detection, enemy movement and dynamic level generation.</p>
+        </header>
+        <div class="image fit project-lead-video"><video controls playsinline preload="none" poster="assets/projects/additional/paw_and_slime.webp" aria-label="Paws and Slime gameplay" src="videos/paw_and_slime.mp4"><a href="videos/paw_and_slime.mp4">Download the gameplay video</a></video></div>
+        <ul class="actions special">
+          <li><a class="button large" href="https://kang889.github.io/Paw-slime/" aria-label="View Paws and Slime">View project</a></li>
+        </ul>
+      </article>
 
-						<!-- Posts -->
-							<section class="posts">
-								<article>
-									<header>
-										</span>
-										<h2><a href="https://kang889.github.io/spaceinvaders_site/">Spaceinvaders<br / 
-										in C++</a></h2>
-									</header>
-									<a href="#" class="image fit"><video src="videos/spaceinvaders.mp4" width="400" height="400" controls alt="" /></a>
-									<p>In this project, a traditional japanese arcade game is created using C++ and raylib. Concepts such as OOP and range based for loop were implemented to create this project. Game involes a Spaceship object(the player) shooting lasers to destroy the alien while avoiding the lasers from the alien to survive. </p>
-									<br>
-									<ul class="actions special">
-										<li><a href="https://kang889.github.io/spaceinvaders_site/" class="button">View Project</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<h2><a href="https://github.com/kang889/lim-kang-ping-portfolio/tree/main/Projects/BurnLog(fitness_tracker)">Calories tracker<br />
-										in Python, PyQt and SQL</a></h2>
-									</header>
-									<a href="#" class="image fit"><video src="videos/Caltrack.mp4" width="400" height="400" controls alt="" /></a>
-									<p>Calories tracker desktop application, serves as a fitness tracker that helps users log, monitor, analyze, and visualize their workout data to help them reach their fitness goals.</p>
-									<br>
-									<ul class="actions special">
-										<li><a href="https://github.com/kang889/lim-kang-ping-portfolio/tree/main/Projects/BurnLog(fitness_tracker)" class="button">View Project</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<h2><a href="https://github.com/kang889/lim-kang-ping-portfolio/tree/main/Projects/chatbot%20v2">Chatbot<br />
-										in Python</a></h2>
-									</header>
-									<a href="#" class="image fit"><video src="videos/chatbot.mp4" width="400" height="400" controls alt="" /></a>
-									<p>Utilizing core libraries such as JSON, request and Spacy. This chatbot showcase the ability to learn and generate new responses.</p>
-									
-									<ul class="actions special">
-										<li><a href="https://github.com/kang889/lim-kang-ping-portfolio/tree/main/Projects/chatbot%20v2" class="button">View Project</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<h2><a href="https://github.com/kang889/lim-kang-ping-portfolio/tree/main/Projects/pong_game">Pong game<br />
-										in C++</a></h2>
-									</header>
-									<a href="#" class="image fit"><video src="videos/pong.mp4" width="400" height="400" controls alt="" /></a>
-									<p>Basic Pong game created using C++ and Raylib, game involve a player controling the right paddle and the computer the left one to score against each other.</p>
-									
-									<ul class="actions special">
-										<li><a href="https://github.com/kang889/lim-kang-ping-portfolio/tree/main/Projects/pong_game" class="button">View Project</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<h2><a href="https://github.com/kang889/lim-kang-ping-portfolio/blob/main/Projects/password%20generator.py">Password Generator<br />
-										in Python</a></h2>
-									</header>
-									<a href="#" class="image fit"><video src="videos/securepassword.mp4" width="400" height="400" controls alt="" /></a>
-									<p>A solution for me to create new and reliable passwords.</p>
-									<ul class="actions special">
-										<li><a href="https://github.com/kang889/lim-kang-ping-portfolio/blob/main/Projects/password%20generator.py" class="button">View Project</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<h2><a href="https://github.com/kang889/lim-kang-ping-portfolio/tree/main/Projects/FEED_THE_SNAKE_GAME">Feed the Snake game<br />
-										in C++</a></h2>
-									</header>
-									<a href="#" class="image fit"><video src="videos/feedthesnake.mp4" width="400" height="400" controls alt="" /></a>
-									<p>In this project, a Feed the Snake game is created using C++ ,Raylib library and OOP design. Game involves Feeding the snake to grow it without the snake touching its tail or the border. </p>
-									<br>
-									<ul class="actions special">
-										<li><a href="https://kang889.github.io/snakegame/" class="button">View Project</a></li>
+      <section class="posts" aria-label="More projects">
+        <article>
+          <header><h3><a href="https://kang889.github.io/spaceinvaders_site/">Space Invaders</a></h3></header>
+          <div class="image fit"><video controls playsinline preload="none" poster="assets/projects/additional/spaceinvaders.webp" aria-label="Space Invaders gameplay" src="videos/spaceinvaders.mp4"><a href="videos/spaceinvaders.mp4">Download the gameplay video</a></video></div>
+          <p>An arcade shooter built in C++ and Raylib with object-oriented game logic and collision handling.</p>
+          <ul class="actions special">
+            <li><a class="button" href="https://kang889.github.io/spaceinvaders_site/" aria-label="View Space Invaders">View project</a></li>
+          </ul>
+        </article>
+        <article>
+          <header><h3><a href="https://github.com/kang889/lim-kang-ping-portfolio/tree/main/Projects/BurnLog(fitness_tracker)">Calorie Tracker</a></h3></header>
+          <div class="image fit"><video controls playsinline preload="none" poster="assets/projects/additional/Caltrack.webp" aria-label="Calorie Tracker walkthrough" src="videos/Caltrack.mp4"><a href="videos/Caltrack.mp4">Download the walkthrough</a></video></div>
+          <p>A desktop application for logging and visualizing workouts, built with Python, PyQt and SQL.</p>
+          <ul class="actions special">
+            <li><a class="button" href="https://github.com/kang889/lim-kang-ping-portfolio/tree/main/Projects/BurnLog(fitness_tracker)" aria-label="View Calorie Tracker">View project</a></li>
+          </ul>
+        </article>
+        <article>
+          <header><h3><a href="https://github.com/kang889/lim-kang-ping-portfolio/tree/main/Projects/chatbot%20v2">Chatbot</a></h3></header>
+          <div class="image fit"><video controls playsinline preload="none" poster="assets/projects/additional/chatbot.webp" aria-label="Chatbot walkthrough" src="videos/chatbot.mp4"><a href="videos/chatbot.mp4">Download the walkthrough</a></video></div>
+          <p>A Python chatbot that uses spaCy for text processing and stores learned responses in JSON.</p>
+          <ul class="actions special">
+            <li><a class="button" href="https://github.com/kang889/lim-kang-ping-portfolio/tree/main/Projects/chatbot%20v2" aria-label="View Chatbot">View project</a></li>
+          </ul>
+        </article>
+        <article>
+          <header><h3><a href="https://github.com/kang889/lim-kang-ping-portfolio/tree/main/Projects/pong_game">Pong</a></h3></header>
+          <div class="image fit"><video controls playsinline preload="none" poster="assets/projects/additional/pong.webp" aria-label="Pong gameplay" src="videos/pong.mp4"><a href="videos/pong.mp4">Download the gameplay video</a></video></div>
+          <p>A C++ and Raylib implementation of Pong with a player-controlled paddle and a computer opponent.</p>
+          <ul class="actions special">
+            <li><a class="button" href="https://github.com/kang889/lim-kang-ping-portfolio/tree/main/Projects/pong_game" aria-label="View Pong">View project</a></li>
+          </ul>
+        </article>
+        <article>
+          <header><h3><a href="https://github.com/kang889/lim-kang-ping-portfolio/blob/main/Projects/password%20generator.py">Password Generator</a></h3></header>
+          <div class="image fit"><video controls playsinline preload="none" poster="assets/projects/additional/securepassword.webp" aria-label="Password Generator walkthrough" src="videos/securepassword.mp4"><a href="videos/securepassword.mp4">Download the walkthrough</a></video></div>
+          <p>A Python utility for generating passwords.</p>
+          <ul class="actions special">
+            <li><a class="button" href="https://github.com/kang889/lim-kang-ping-portfolio/blob/main/Projects/password%20generator.py" aria-label="View Password Generator">View project</a></li>
+          </ul>
+        </article>
+        <article>
+          <header><h3><a href="https://github.com/kang889/lim-kang-ping-portfolio/tree/main/Projects/FEED_THE_SNAKE_GAME">Feed the Snake</a></h3></header>
+          <div class="image fit"><video controls playsinline preload="none" poster="assets/projects/additional/feedthesnake.webp" aria-label="Feed the Snake gameplay" src="videos/feedthesnake.mp4"><a href="videos/feedthesnake.mp4">Download the gameplay video</a></video></div>
+          <p>A C++ and Raylib game that tracks snake growth, food pickups and collisions with boundaries and its own tail.</p>
+          <ul class="actions special">
+            <li><a class="button" href="https://kang889.github.io/snakegame/" aria-label="View Feed the Snake demo">View project</a></li>
+          </ul>
+        </article>
+      </section>
 
-									</ul>
-								</article>
-							</section>
+      <section id="skills" aria-labelledby="skills-title">
+        <header class="major"><h2 id="skills-title">Technical Skills</h2></header>
+        <div class="row gtr-150">
+          <div class="col-4 col-12-small">
+            <h3>Languages</h3>
+            <p>Python, C++, TypeScript, SQL</p>
+          </div>
+          <div class="col-4 col-12-small">
+            <h3>Machine Learning &amp; Vision</h3>
+            <p>PyTorch, NumPy, MediaPipe, OpenCV, MuJoCo</p>
+          </div>
+          <div class="col-4 col-12-small">
+            <h3>Web &amp; Cloud</h3>
+            <p>Next.js, FastAPI, Azure AI services, Modal, Supabase, Vercel</p>
+          </div>
+        </div>
+      </section>
+    </main>
 
-						
-
-					</div>
-
-				<!-- Footer -->
-					<footer id="footer">
-						<section>
-								<h3>Phone</h3>
-								<p><a href="#">+6585910481</a></p>
-							
-							<section>
-								<h3>Email</h3>
-								<p><a href="#">limkangping99@gmail.com</a></p>
-							<section>
-								<h3>Social</h3>
-								<ul class="icons alt">
-									<li><a href="https://github.com/kang889/lim-kang-ping-portfolio/tree/main/Projects" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
-								</ul>
-					</footer>
-
-				<!-- Copyright -->
-					<div id="copyright">
-						<ul><li>&copy; Untitled</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li></ul>
-					</div>
-
-			</div>
-
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-
-	</body>
+    <footer id="footer">
+      <section class="split contact" id="contact" aria-label="Contact">
+        <section><h3>Phone</h3><p><a href="tel:+6585910481">+65 8591 0481</a></p></section>
+        <section><h3>Email</h3><p><a href="mailto:limkangping99@gmail.com">limkangping99@gmail.com</a></p></section>
+        <section>
+          <h3>GitHub</h3>
+          <p><a href="https://github.com/kang889">Profile</a> · <a href="https://github.com/kang889/lim-kang-ping-portfolio/tree/main/Projects">Additional project code</a></p>
+        </section>
+      </section>
+    </footer>
+    <div id="copyright" role="region" aria-label="Site credits">
+      <ul><li>&copy; Lim Kang Ping</li><li>Design by <a href="https://html5up.net">HTML5 UP</a></li></ul>
+    </div>
+  </div>
+  <script src="assets/js/jquery.min.js"></script>
+  <script src="assets/js/jquery.scrollex.min.js"></script>
+  <script src="assets/js/jquery.scrolly.min.js"></script>
+  <script src="assets/js/browser.min.js"></script>
+  <script src="assets/js/breakpoints.min.js"></script>
+  <script src="assets/js/util.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
 </html>

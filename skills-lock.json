@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "frontend-design": {
+      "commit": "3ae1740b06356757b2022807041161b3e4822119",
+      "computedHash": "725a39e36e56e1a0951b475530fa2d479d3177c1b8906afea555e6e5eca7ebe1",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "PaulRBerg/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

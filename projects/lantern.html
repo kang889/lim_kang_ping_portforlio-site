@@ -1,0 +1,100 @@
+<!doctype html>
+<!-- Massively by HTML5 UP | html5up.net | @ajlkn | CCA 3.0 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LANTERN, a HackRift 2026 prototype for multilingual patient interviews and paramedic review.">
+  <title>LANTERN | Lim Kang Ping</title>
+  <link rel="icon" type="image/png" href="../assets/portfolio-icon.png">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/portfolio.css">
+  <noscript><link rel="stylesheet" href="../assets/css/noscript.css"></noscript>
+</head>
+<body class="is-preload">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="wrapper">
+    <header id="header">
+      <a class="logo" href="../index.html">Lim Kang Ping</a>
+    </header>
+    <nav id="nav" aria-label="Main navigation">
+      <ul class="links">
+        <li class="active"><a href="../index.html#featured">Projects</a></li>
+        <li><a href="../index.html#additional">Additional Projects</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+      <ul class="icons">
+        <li><a href="https://github.com/kang889" class="icon brands fa-github" aria-label="GitHub profile"><span class="label">GitHub</span></a></li>
+      </ul>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <article class="post">
+        <header class="major">
+          <h1>LANTERN — Multilingual AI Patient Interviewer</h1>
+          <p>A collaborative hackathon prototype for collecting patient-reported histories across language barriers. Clinical validation remains outside the scope of the prototype.</p>
+          <p class="project-meta"><span>Applied AI · Full-Stack Engineering · HackRift 2026</span>
+            Next.js, TypeScript, Python, FastAPI, Whisper, Qwen, Azure, Modal, Supabase</p>
+          <ul class="actions special">
+            <li><a class="button" href="https://hack-rift-26.vercel.app/">Live prototype</a></li>
+            <li><a href="https://github.com/kang889/HackRift_26">GitHub repository</a></li>
+          </ul>
+        </header>
+        <section aria-labelledby="motivation">
+          <h2 id="motivation">Problem and motivation</h2>
+          <p>When patients and paramedics speak different languages, a patient may struggle to describe symptoms and history. Our team built a voice interview that asks one question at a time, lets patients check the proposed interpretation and compiles confirmed responses into an English handover for paramedic review.</p>
+          <figure>
+            <div class="screen-pair">
+              <img src="../assets/projects/lantern/interview-question.webp" width="390" height="844" alt="LANTERN demo question screen with a large Hold to talk button.">
+              <img src="../assets/projects/lantern/interview-confirmation.webp" width="390" height="844" alt="LANTERN demo showing a fictional answer awaiting confirmation, with Confirm, Say again and Type controls.">
+            </div>
+            <figcaption>Application screenshots from an earlier demo build, using simulated answers.</figcaption>
+          </figure>
+        </section>
+        <section aria-labelledby="contributions">
+          <h2 id="contributions">My contributions</h2>
+          <ul>
+            <li>Implemented inference adapters for speech recognition, bidirectional translation and provisional structured extraction, plus an Azure speech adapter for spoken prompts. <a href="https://github.com/kang889/HackRift_26/commit/b08a097">Inference adapters</a> · <a href="https://github.com/kang889/HackRift_26/commit/954f2d7">Speech adapter</a></li>
+            <li>Built the standalone Modal AI service and its model lifecycle, wired cloud database configuration into the public API, and tuned speech selection and language-confidence handling. <a href="https://github.com/kang889/HackRift_26/commit/4f3bda8">Service</a> · <a href="https://github.com/kang889/HackRift_26/commit/7ca62f8">Database configuration</a> · <a href="https://github.com/kang889/HackRift_26/commit/402f759">Language tuning</a></li>
+            <li>Implemented the patient answer review interface and WAV capture for Safari. <a href="https://github.com/kang889/HackRift_26/commit/d7f72af">Patient review</a> · <a href="https://github.com/kang889/HackRift_26/commit/3d032ae">Safari capture</a></li>
+          </ul>
+          <p>Teammates implemented the <a href="https://github.com/kang889/HackRift_26/pull/6">English handover</a> and the <a href="https://github.com/kang889/HackRift_26/pull/7">protected paramedic dashboard and verification queue</a>.</p>
+        </section>
+        <section aria-labelledby="architecture">
+          <h2 id="architecture">System architecture</h2>
+          <ol class="study-sequence" aria-label="Flow from patient audio to paramedic review">
+            <li><strong>Voice capture and language choice</strong> Next.js on Vercel passes audio to FastAPI. SpeechBrain suggests a language, which the patient can confirm or select manually.</li>
+            <li><strong>Transcription, translation and extraction</strong> The Modal AI service uses Whisper Large V3 for speech-to-text, Azure Translator for English translation and Qwen3-4B-Instruct for provisional field extraction. Deterministic Python rules validate the candidate.</li>
+            <li><strong>Patient confirmation</strong> The interface presents the interpretation in the selected language with text and Azure TTS. The patient can accept, reject, retry or type a correction.</li>
+            <li><strong>Storage, handover and review</strong> FastAPI stores interview state in Supabase Postgres. Confirmed answers feed the English handover, and paramedic verification is tracked separately.</li>
+          </ol>
+          <p>A single utterance can yield several different records. The design keeps the original transcript, AI interpretation, patient-confirmed answer and paramedic verification distinct so reviewers can trace what changed and who confirmed it.</p>
+        </section>
+        <section aria-labelledby="results">
+          <h2 id="results">Demonstrated outputs and limitations</h2>
+          <p>The project documents a hosted smoke test with fictional Mandarin audio that passed through Vercel, the Modal API and AI service, and Supabase. The prototype supports a patient review screen, structured English handover and a staff verification queue.</p>
+          <p>Speech recognition, translation and extraction can all introduce errors. The workflow requires confirmation and staff review, and the repository describes prompt translations as drafts. The project demonstrates interview and review workflows under demo conditions.</p>
+          <p><a href="https://github.com/kang889/HackRift_26/blob/e44d5f3e267e3e262d3434e20aa361f6a6628c8b/README.md#cloud-deployment">Cloud deployment and smoke test notes</a></p>
+        </section>
+      </article>
+      <footer>
+        <ul class="actions special project-actions">
+          <li><a class="button" href="../index.html#featured">Featured Projects</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </footer>
+    </main>
+    <div id="copyright" role="region" aria-label="Site credits">
+      <ul><li>&copy; Lim Kang Ping</li><li>Design by <a href="https://html5up.net">HTML5 UP</a></li></ul>
+    </div>
+  </div>
+  <script src="../assets/js/jquery.min.js"></script>
+  <script src="../assets/js/jquery.scrollex.min.js"></script>
+  <script src="../assets/js/jquery.scrolly.min.js"></script>
+  <script src="../assets/js/browser.min.js"></script>
+  <script src="../assets/js/breakpoints.min.js"></script>
+  <script src="../assets/js/util.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

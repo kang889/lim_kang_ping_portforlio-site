@@ -1,0 +1,130 @@
+/* Project content extensions for the Massively template. */
+
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 10002;
+  padding: 0.5rem 1rem;
+  background: #ffffff;
+  transform: translateY(calc(-100% - 1rem));
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+#nav a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+#main > .section-title {
+  padding-bottom: 2rem;
+}
+
+#main > .section-title + .project-feature {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.project-row {
+  align-items: center;
+}
+
+.project-row .image.fit {
+  margin: 0 0 2rem;
+}
+
+.project-row p {
+  text-align: start;
+}
+
+.image img {
+  height: auto;
+}
+
+.project-actions {
+  flex-wrap: wrap;
+  row-gap: 1rem;
+}
+
+.project-meta {
+  overflow-wrap: anywhere;
+}
+
+header.major .project-meta span {
+  display: block;
+}
+
+.study-sequence strong {
+  display: block;
+}
+
+.screen-pair {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.screen-pair img {
+  display: block;
+  width: min(45%, 15rem);
+  height: auto;
+  align-self: flex-start;
+}
+
+figcaption {
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+.image video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+
+.project-lead-video.image.fit {
+  max-width: 31.25rem;
+  margin-inline: auto;
+}
+
+#footer .contact {
+  overflow-wrap: anywhere;
+}
+
+#footer .contact h3,
+#footer .contact a {
+  color: #212931;
+}
+
+#copyright {
+  color: #b3b7bb;
+}
+
+@media screen and (min-width: 981px) {
+  .mobile-nav-toggle {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  #main h1,
+  #main h2,
+  #main h3 {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #intro,
+  #wrapper,
+  #wrapper.fade-in::before,
+  #intro + #header .logo,
+  #intro:not(.hidden) + #header + #nav,
+  #navPanel {
+    transition: none;
+  }
+}

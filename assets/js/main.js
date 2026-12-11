@@ -14,6 +14,8 @@
 		$main = $('#main'),
 		$navPanelToggle, $navPanel, $navPanelInner;
 
+	var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 	// Breakpoints.
 		breakpoints({
 			default:   ['1681px',   null       ],
@@ -84,7 +86,8 @@
 			};
 
 			// Disable parallax on ..
-				if (browser.name == 'ie'			// IE
+				if (reduceMotion			// Reduced motion
+			||	browser.name == 'ie'			// IE
 				||	browser.name == 'edge'			// Edge
 				||	window.devicePixelRatio > 1		// Retina/HiDPI (= poor performance)
 				||	browser.mobile)					// Mobile devices
@@ -118,7 +121,8 @@
 		});
 
 	// Scrolly.
-		$('.scrolly').scrolly();
+		if (!reduceMotion)
+			$('.scrolly').scrolly();
 
 	// Background.
 		$wrapper._parallax(0.925);
@@ -127,9 +131,9 @@
 
 		// Toggle.
 			$navPanelToggle = $(
-				'<a href="#navPanel" id="navPanelToggle">Menu</a>'
+				'<a href="#navPanel" id="navPanelToggle" aria-controls="navPanel">Menu</a>'
 			)
-				.appendTo($wrapper);
+				.appendTo($('<nav class="mobile-nav-toggle" aria-label="Mobile menu"></nav>').appendTo($wrapper));
 
 			// Change toggle styling once we've scrolled past the header.
 				$header.scrollex({
@@ -145,9 +149,9 @@
 		// Panel.
 			$navPanel = $(
 				'<div id="navPanel">' +
-					'<nav>' +
+					'<nav aria-label="Main navigation">' +
 					'</nav>' +
-					'<a href="#navPanel" class="close"></a>' +
+					'<a href="#navPanel" class="close" aria-label="Close menu"></a>' +
 				'</div>'
 			)
 				.appendTo($body)

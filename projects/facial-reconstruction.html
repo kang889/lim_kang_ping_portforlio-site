@@ -1,0 +1,89 @@
+<!doctype html>
+<!-- Massively by HTML5 UP | html5up.net | @ajlkn | CCA 3.0 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A MediaPipe and OpenCV pipeline for capturing visible cheek motion and exporting deformation estimates to UV heightmaps and meshes.">
+  <title>Facial Deformation Reconstruction | Lim Kang Ping</title>
+  <link rel="icon" type="image/png" href="../assets/portfolio-icon.png">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/portfolio.css">
+  <noscript><link rel="stylesheet" href="../assets/css/noscript.css"></noscript>
+</head>
+<body class="is-preload">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="wrapper">
+    <header id="header">
+      <a class="logo" href="../index.html">Lim Kang Ping</a>
+    </header>
+    <nav id="nav" aria-label="Main navigation">
+      <ul class="links">
+        <li class="active"><a href="../index.html#featured">Projects</a></li>
+        <li><a href="../index.html#additional">Additional Projects</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+      <ul class="icons">
+        <li><a href="https://github.com/kang889" class="icon brands fa-github" aria-label="GitHub profile"><span class="label">GitHub</span></a></li>
+      </ul>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <article class="post">
+        <header class="major">
+          <h1>Computer Vision Pipeline for Facial Deformation Reconstruction</h1>
+          <p>A camera-based pipeline that isolates visible cheek motion and turns sparse deformation estimates into heightmaps and prototype geometry.</p>
+          <p class="project-meta"><span>Undergraduate Research · Computer Vision · 3D Geometry</span>
+            Python, MediaPipe, OpenCV, NumPy, Computer Vision, 3D Reconstruction, Machine Learning</p>
+          <ul class="actions special">
+            <li><a class="button" href="https://github.com/kang889/face-track">GitHub repository</a></li>
+          </ul>
+        </header>
+        <section aria-labelledby="motivation">
+          <h2 id="motivation">Problem and motivation</h2>
+          <p>In a webcam recording of a cheek press, a moving landmark can reflect head motion, local tissue displacement or an occlusion error. I built a pipeline that estimates head motion from stable landmarks, records only visible cheek points and uses separate passes to collect observations from different press directions.</p>
+          <figure class="image fit">
+            <img src="../assets/projects/facial-reconstruction/landmark-schematic.webp" width="960" height="600" alt="A schematic face with rigid anchors and an occlusion mask on the cheek, alongside a UV grid.">
+            <figcaption>Pipeline schematic. The face and UV grid illustrate the processing steps without using participant imagery.</figcaption>
+          </figure>
+        </section>
+        <section aria-labelledby="contributions">
+          <h2 id="contributions">My contributions</h2>
+          <ul>
+            <li>Implemented the compensated multi-pass recorder, dataset analysis and packing, masked-loss model training and regional inference export. <a href="https://github.com/kang889/face-track/pull/1/commits">Regional pipeline changes</a></li>
+            <li>Added full-face and UV heightmap tooling and the procedural OBJ preview export. <a href="https://github.com/kang889/face-track/pull/2/commits">Full-face export changes</a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="methodology">
+          <h2 id="methodology">Capture, estimation and reconstruction</h2>
+          <p>MediaPipe detects face and hand landmarks. The recorder builds a neutral reference, fits an OpenCV partial affine transform from visible rigid facial anchors to the reference, and subtracts the median anchor depth shift. It estimates finger occlusion from distances to index-finger joints and segments, marking blocked points as missing.</p>
+          <p>The dataset scripts summarize capture quality and pack fingertip geometry and a manually labeled pressure tier for a selected source point. The packer groups train, validation and test splits by trial when enough trials are available. A PyTorch multilayer perceptron predicts XYZ displacement at 25 cheek landmarks. Its weighted regression loss uses only the visible coordinates in each frame.</p>
+          <p>The inference and export tools turn sparse cheek estimates into dense regional heightmaps, register a cheek region onto a neutral full-face canvas and export 16-bit heightmaps and an OBJ mesh on a procedural face. The UV tools rasterize surface values into texture space with a validity mask.</p>
+        </section>
+        <section aria-labelledby="results">
+          <h2 id="results">Outputs and limitations</h2>
+          <p>The pipeline produces visibility-labeled samples, regional predictions, heightmaps and prototype mesh previews. The pressure tiers are categorical inputs. MediaPipe supplies landmark positions and relative depth, and hidden tissue is excluded from observed training targets. Exported full-face geometry is a renderer prototype, with no claim of metric scan accuracy.</p>
+          <p>The related <a href="physics-informed-deformation.html">physics-guided deformation pilot</a> studies force-conditioned prediction using simulation data.</p>
+        </section>
+      </article>
+      <footer>
+        <ul class="actions special project-actions">
+          <li><a class="button" href="../index.html#featured">Featured Projects</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </footer>
+    </main>
+    <div id="copyright" role="region" aria-label="Site credits">
+      <ul><li>&copy; Lim Kang Ping</li><li>Design by <a href="https://html5up.net">HTML5 UP</a></li></ul>
+    </div>
+  </div>
+  <script src="../assets/js/jquery.min.js"></script>
+  <script src="../assets/js/jquery.scrollex.min.js"></script>
+  <script src="../assets/js/jquery.scrolly.min.js"></script>
+  <script src="../assets/js/browser.min.js"></script>
+  <script src="../assets/js/breakpoints.min.js"></script>
+  <script src="../assets/js/util.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

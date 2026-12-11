@@ -1,0 +1,97 @@
+<!doctype html>
+<!-- Massively by HTML5 UP | html5up.net | @ajlkn | CCA 3.0 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A MuJoCo and PyTorch research pilot evaluating physics-guided cheek deformation predictions against interpolation.">
+  <title>Physics-Informed Facial Deformation | Lim Kang Ping</title>
+  <link rel="icon" type="image/png" href="../assets/portfolio-icon.png">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/portfolio.css">
+  <noscript><link rel="stylesheet" href="../assets/css/noscript.css"></noscript>
+</head>
+<body class="is-preload">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="wrapper">
+    <header id="header">
+      <a class="logo" href="../index.html">Lim Kang Ping</a>
+    </header>
+    <nav id="nav" aria-label="Main navigation">
+      <ul class="links">
+        <li class="active"><a href="../index.html#featured">Projects</a></li>
+        <li><a href="../index.html#additional">Additional Projects</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+      <ul class="icons">
+        <li><a href="https://github.com/kang889" class="icon brands fa-github" aria-label="GitHub profile"><span class="label">GitHub</span></a></li>
+      </ul>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <article class="post">
+        <header class="major">
+          <h1>Physics-Informed Neural Network for Facial Deformation</h1>
+          <p>Can a physics-guided model predict how a cheek mesh deforms at a load for which it has no displacement labels?</p>
+          <p class="project-meta"><span>Undergraduate Research · Machine Learning · Scientific Computing</span>
+            Python, PyTorch, MuJoCo, NumPy, Physics-Informed Machine Learning, Numerical Simulation</p>
+        </header>
+        <section aria-labelledby="motivation">
+          <h2 id="motivation">Problem and motivation</h2>
+          <p>Given settled MuJoCo cheek simulations at two loads, I investigated whether enforcing fixed boundaries and adding a simple mechanical penalty could improve predictions at an intermediate load. Linear interpolation was the reference for deciding whether the learned models added predictive value.</p>
+          <figure class="image fit">
+            <img src="../assets/projects/physics-informed-deformation/mesh-schematic.webp" width="960" height="600" alt="A load acts on the interior of a triangulated cheek patch while boundary vertices are fixed.">
+            <figcaption>Schematic of the simulation setup. Mesh geometry, force direction and boundary markers are illustrative.</figcaption>
+          </figure>
+        </section>
+        <section aria-labelledby="contributions">
+          <h2 id="contributions">My contributions</h2>
+          <p>I worked on the force-controlled simulation and settled-mesh export, implemented the PyTorch comparison and evaluated displacement error, pinned-boundary motion and the approximate equilibrium residual. I also worked on UV-aligned maps for inspecting simulated and predicted deformation.</p>
+        </section>
+        <section aria-labelledby="methodology">
+          <h2 id="methodology">Simulation and model</h2>
+          <p>MuJoCo applies an indenter load to a cheek patch and saves its settled position. A multilayer perceptron takes neutral vertex coordinates, a one-hot material preset and force, then predicts three displacement components per vertex. Supervised training used 0.010 N and 0.050 N across five material presets. The 0.025 N simulation was reserved for evaluation. Its force value was also used as an unlabeled input to the physics loss.</p>
+          <p>Both constrained models multiply their outputs by a mask that fixes 38 boundary vertices. The physics-guided model adds a residual derived from the gradient of a plane-stress membrane energy using Green–Lagrange strain. The penalty is applied to free interior vertices outside the estimated contact region for the alginate and porcine presets, where a zero external traction approximation is more appropriate.</p>
+        </section>
+        <section aria-labelledby="results">
+          <h2 id="results">Held-out results at 0.025 N</h2>
+          <table class="results-table">
+            <caption>Mean displacement RMSE over free vertices across five material presets</caption>
+            <thead><tr><th scope="col">Method</th><th scope="col">RMSE (mm)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Linear interpolation</th><td><strong>0.320</strong></td></tr>
+              <tr><th scope="row">Pinned-only neural network</th><td>0.354</td></tr>
+              <tr><th scope="row">Ordinary neural network</th><td>0.356</td></tr>
+              <tr><th scope="row">Physics-guided neural network</th><td>0.358</td></tr>
+            </tbody>
+          </table>
+          <p>Linear interpolation had the lowest mean error. The boundary mask gave exactly 0 mm predicted motion at all pinned vertices, compared with about 0.192 mm mean pinned RMS motion for the ordinary network. Compared with the pinned-only model, the physics-guided loss reduced the approximate membrane residual from 0.0196 to 0.0120 N for alginate and from 0.0086 to 0.0065 N for porcine skin.</p>
+          <p>The evaluation produces spatial maps of 3D displacement magnitude and error against MuJoCo. The separate heightmap exporters rasterize surface-normal displacement into UV space from settled simulation states or neural predictions. The two export paths preserve the source of each map.</p>
+        </section>
+        <section aria-labelledby="limitations">
+          <h2 id="limitations">Limitations</h2>
+          <p>This was a physics-guided pilot. The equilibrium term omits bending, contact tractions and friction, so its residual describes the simplified membrane model. The experiment covers settled simulations at three loads, with one run per material and load. A continuum formulation, dynamic behavior and agreement with physical measurements remain unvalidated.</p>
+          <p>My <a href="facial-reconstruction.html">facial reconstruction case study</a> covers the related camera-based research pipeline.</p>
+        </section>
+      </article>
+      <footer>
+        <ul class="actions special project-actions">
+          <li><a class="button" href="../index.html#featured">Featured Projects</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </footer>
+    </main>
+    <div id="copyright" role="region" aria-label="Site credits">
+      <ul><li>&copy; Lim Kang Ping</li><li>Design by <a href="https://html5up.net">HTML5 UP</a></li></ul>
+    </div>
+  </div>
+  <script src="../assets/js/jquery.min.js"></script>
+  <script src="../assets/js/jquery.scrollex.min.js"></script>
+  <script src="../assets/js/jquery.scrolly.min.js"></script>
+  <script src="../assets/js/browser.min.js"></script>
+  <script src="../assets/js/breakpoints.min.js"></script>
+  <script src="../assets/js/util.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
