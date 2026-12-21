@@ -1,0 +1,91 @@
+<!doctype html>
+<!-- Massively by HTML5 UP | html5up.net | @ajlkn | CCA 3.0 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An adaptive programming learning game that uses a learner’s decisions to diagnose misconceptions and select targeted practice.">
+  <title>MindTrace | Lim Kang Ping</title>
+  <link rel="icon" type="image/png" href="../assets/portfolio-icon.png">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/portfolio.css">
+  <noscript><link rel="stylesheet" href="../assets/css/noscript.css"></noscript>
+</head>
+<body class="is-preload">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="wrapper">
+    <header id="header">
+      <a class="logo" href="../index.html">Lim Kang Ping</a>
+    </header>
+    <nav id="nav" aria-label="Main navigation">
+      <ul class="links">
+        <li class="active"><a href="../index.html#featured">Projects</a></li>
+        <li><a href="../index.html#additional">Additional Projects</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+      <ul class="icons">
+        <li><a href="https://github.com/kang889" class="icon brands fa-github" aria-label="GitHub profile"><span class="label">GitHub</span></a></li>
+      </ul>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <article class="post">
+        <header class="major">
+          <h1>MindTrace — Adaptive C++ Learning Game</h1>
+          <p>An adaptive programming learning game that uses a learner’s decisions to diagnose misconceptions and select targeted practice.</p>
+          <p class="project-meta"><span>Educational Technology · Game Development · Software Engineering</span>
+            TypeScript, React, Phaser, Tree-sitter, Vite, Vitest, Playwright</p>
+          <ul class="actions special">
+            <li><a class="button" href="https://kang889.github.io/MindTrace/">Live demo</a></li>
+            <li><a href="https://github.com/kang889/MindTrace">GitHub repository</a></li>
+          </ul>
+        </header>
+        <section aria-labelledby="motivation">
+          <h2 id="motivation">Problem and motivation</h2>
+          <p>Completing a programming exercise does not necessarily mean a learner understands the code. MindTrace turns C++ execution into playable RPG challenges and uses incorrect decisions to identify the concepts a learner needs to practise.</p>
+          <figure>
+            <div class="image fit"><img src="../assets/projects/mindtrace/gameplay.webp" width="960" height="600" alt="A playable loop challenge in Loopwood Forest, with source code and live program state."></div>
+            <figcaption>A code-tracing challenge connects a player's in-game decisions to C++ control flow.</figcaption>
+          </figure>
+        </section>
+        <section aria-labelledby="implementation">
+          <h2 id="implementation">Technical implementation</h2>
+          <ul>
+            <li>A bounded C++ execution-trace engine written in TypeScript models supported loops, recursion, arrays and pointer operations.</li>
+            <li>Misconception rules rank unresolved evidence to select targeted practice, followed by a separate assessment using unseen questions.</li>
+            <li>Phaser handles movement, collisions and interaction; React renders code and variable state. Personal Quests uses a browser-local Tree-sitter parser to convert supported C++ snippets into playable traces.</li>
+          </ul>
+          <figure>
+            <div class="image fit"><img src="../assets/projects/mindtrace/adaptive-practice.webp" width="1280" height="800" loading="lazy" alt="MindTrace recommending targeted loop practice after a custom code challenge."></div>
+            <figcaption>Evidence from a custom quest determines the next practice challenge.</figcaption>
+          </figure>
+          <p><a href="https://github.com/kang889/MindTrace/blob/main/README.md#implementation">Implementation overview</a> · <a href="https://github.com/kang889/MindTrace/blob/main/docs/PERSONAL_QUESTS.md">Personal Quests design</a></p>
+        </section>
+        <section aria-labelledby="results">
+          <h2 id="results">Demonstrated outputs and limitations</h2>
+          <p>The game includes four worlds and sixteen trials spanning loops, recursion, arrays and memory. Browser-local records preserve practice histories and independent assessment results, and learning reports can be exported as JSON.</p>
+          <p>The repository documents unit, native C++ fixture and browser regression checks. Custom quests support a defined subset of C++, rather than arbitrary programs. Automated tests verify the software, not learning gains.</p>
+          <p><a href="https://github.com/kang889/MindTrace/blob/main/docs/EVALUATION.md">Evaluation and verification notes</a></p>
+        </section>
+      </article>
+      <footer>
+        <ul class="actions special project-actions">
+          <li><a class="button" href="../index.html#featured">Featured Projects</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </footer>
+    </main>
+    <div id="copyright" role="region" aria-label="Site credits">
+      <ul><li>&copy; Lim Kang Ping</li><li>Design by <a href="https://html5up.net">HTML5 UP</a></li></ul>
+    </div>
+  </div>
+  <script src="../assets/js/jquery.min.js"></script>
+  <script src="../assets/js/jquery.scrollex.min.js"></script>
+  <script src="../assets/js/jquery.scrolly.min.js"></script>
+  <script src="../assets/js/browser.min.js"></script>
+  <script src="../assets/js/breakpoints.min.js"></script>
+  <script src="../assets/js/util.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

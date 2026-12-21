@@ -1,0 +1,90 @@
+<!doctype html>
+<!-- Massively by HTML5 UP | html5up.net | @ajlkn | CCA 3.0 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A trading simulation and analysis workbench for studying how execution decisions affect crude oil hedges.">
+  <title>TradeStress | Lim Kang Ping</title>
+  <link rel="icon" type="image/png" href="../assets/portfolio-icon.png">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/portfolio.css">
+  <noscript><link rel="stylesheet" href="../assets/css/noscript.css"></noscript>
+</head>
+<body class="is-preload">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="wrapper">
+    <header id="header">
+      <a class="logo" href="../index.html">Lim Kang Ping</a>
+    </header>
+    <nav id="nav" aria-label="Main navigation">
+      <ul class="links">
+        <li class="active"><a href="../index.html#featured">Projects</a></li>
+        <li><a href="../index.html#additional">Additional Projects</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+      <ul class="icons">
+        <li><a href="https://github.com/kang889" class="icon brands fa-github" aria-label="GitHub profile"><span class="label">GitHub</span></a></li>
+      </ul>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <article class="post">
+        <header class="major">
+          <h1>TradeStress — Crude Oil Hedge Execution Simulator</h1>
+          <p>A trading simulation and analysis workbench for studying how execution decisions affect crude oil hedges.</p>
+          <p class="project-meta"><span>Quantitative Development · Energy Trading · Systems Engineering</span>
+            C++20, Python, FastAPI, React, TypeScript, CMake, Docker</p>
+          <ul class="actions special">
+            <li><a class="button" href="https://github.com/kang889/TradeStress">GitHub repository</a></li>
+          </ul>
+        </header>
+        <section aria-labelledby="motivation">
+          <h2 id="motivation">Problem and motivation</h2>
+          <p>A commodity hedge can be correctly sized on paper but still fail to execute at the intended price or quantity. TradeStress compares Immediate, TWAP-style and liquidity-aware execution on the same synthetic WTI futures market, so users can investigate why a hedge succeeds or falls short.</p>
+          <figure>
+            <div class="image fit"><img src="../assets/projects/tradestress/comparison.webp" width="960" height="600" alt="Comparison of hedge completion, residual exposure and marked profit and loss for three strategies."></div>
+            <figcaption>Strategy comparison on a controlled synthetic market, not historical trade data.</figcaption>
+          </figure>
+        </section>
+        <section aria-labelledby="implementation">
+          <h2 id="implementation">Technical implementation</h2>
+          <ul>
+            <li>C++20 exchange simulator with price-time priority, per-price FIFO queues, indexed cancellations and immediate-or-cancel orders.</li>
+            <li>Deterministic event replay and checkpoint-based alternative execution, preserving the market tape and prior fills.</li>
+            <li>Python accounting reconciles physical inventory and short futures P&amp;L using integer cents and six evidence-linked components. FastAPI serves the results to a React and TypeScript interface.</li>
+          </ul>
+          <figure>
+            <div class="image fit"><img src="../assets/projects/tradestress/diagnosis.webp" width="1280" height="964" loading="lazy" alt="TradeStress diagnosis linking a simulated execution price gap to individual fills, the order book and a profit and loss equation."></div>
+            <figcaption>Execution diagnosis links each P&amp;L contribution to recorded events and calculation inputs.</figcaption>
+          </figure>
+          <p><a href="https://github.com/kang889/TradeStress/blob/main/docs/architecture.md">Architecture and replay design</a></p>
+        </section>
+        <section aria-labelledby="results">
+          <h2 id="results">Results and limitations</h2>
+          <p>The local Release-mode matching and cancellation benchmark achieved a median of 11.11 million operations per second across five repetitions, excluding setup, serialization and I/O. I also evaluated 144 policy outcomes across 48 paired synthetic market configurations.</p>
+          <p>The results describe the simulated model and an in-process benchmark on one machine, not live trading performance. The project was developed with assistance from Codex and Kiro.</p>
+          <p><a href="https://github.com/kang889/TradeStress/blob/main/docs/results/README.md">Benchmark methodology and experiment results</a></p>
+        </section>
+      </article>
+      <footer>
+        <ul class="actions special project-actions">
+          <li><a class="button" href="../index.html#featured">Featured Projects</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </footer>
+    </main>
+    <div id="copyright" role="region" aria-label="Site credits">
+      <ul><li>&copy; Lim Kang Ping</li><li>Design by <a href="https://html5up.net">HTML5 UP</a></li></ul>
+    </div>
+  </div>
+  <script src="../assets/js/jquery.min.js"></script>
+  <script src="../assets/js/jquery.scrollex.min.js"></script>
+  <script src="../assets/js/jquery.scrolly.min.js"></script>
+  <script src="../assets/js/browser.min.js"></script>
+  <script src="../assets/js/breakpoints.min.js"></script>
+  <script src="../assets/js/util.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
